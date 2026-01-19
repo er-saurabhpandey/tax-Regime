@@ -1,5 +1,20 @@
 import { createSlice } from "@reduxjs/toolkit";
 
+
+const createEmptyRow = () => ({
+  basic: "",
+  da: "",
+  hra: "",
+  medical: "",
+  cityAllowance: "",
+  transport: "",
+  npsEmployer: "",
+  totalIncome: "",
+  deductionsTotal: "",
+  netIncome: "",
+  incomeTax: ""
+});
+
 const initialState = {
   pan: "",
   gpfPran: "",
@@ -23,20 +38,8 @@ const initialState = {
   officeState: "",
   officePin: "",
     // ---------- Page 3 : Monthly Salary ----------
-  monthlySalary: {
-    March: ["", "", "", "", ""],
-    April: ["", "", "", "", ""],
-    May: ["", "", "", "", ""],
-    June: ["", "", "", "", ""],
-    July: ["", "", "", "", ""],
-    August: ["", "", "", "", ""],
-    September: ["", "", "", "", ""],
-    October: ["", "", "", "", ""],
-    November: ["", "", "", "", ""],
-    December: ["", "", "", "", ""],
-    January: ["", "", "", "", ""],
-    February: ["", "", "", "", ""]
-  },
+
+   salarySheet: Array.from({ length: 12 }, createEmptyRow),
 
   // ---------- Additional Income ----------
   thirteenthMonthSalary: "",
@@ -55,14 +58,14 @@ const formSlice = createSlice({
     setFormData: (state, action) => {
       return { ...state, ...action.payload };
     },
-    updateMonthlySalary: (state, action) => {
-  const { month, index, value } = action.payload;
-  state.monthlySalary[month][index] = value;
+updateSalaryCell: (state, action) => {
+   const { index, field, value } = action.payload;
+      state.salarySheet[index][field] = value;
 },
 
     resetForm: () => initialState
   }
 });
 
-export const { updateField, setFormData, resetForm,updateMonthlySalary } = formSlice.actions;
+export const { updateField, setFormData, resetForm,updateMonthlySalary,updateSalaryCell } = formSlice.actions;
 export default formSlice.reducer;
