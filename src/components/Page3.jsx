@@ -1,7 +1,6 @@
 import { useDispatch, useSelector } from "react-redux";
 import { updateSalaryCell } from "../formSlice";
 import { useNavigate } from "react-router-dom";
-
 const months = [
   "March 25", "April 25", "May 25", "June 25", "July 25", "August 25",
   "September 25", "October 25", "November 25", "December 25",
